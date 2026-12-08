@@ -8,7 +8,7 @@ cd "$HOME" || exit 1
 termux-wake-lock 2>/dev/null
 mkdir -p "$HOME/remi"
 
-# Mente en LAN (Remi-ai). Vacio = solo modelo local. Ej: http://192.168.11.50:8000
+# Mente en LAN (Remi-ai). Vacio = solo modelo local. Ej: http://192.168.x.x:8000
 export REMI_LAN_URL="${REMI_LAN_URL:-}"
 export REMI_LAN_MODEL="${REMI_LAN_MODEL:-}"
 
