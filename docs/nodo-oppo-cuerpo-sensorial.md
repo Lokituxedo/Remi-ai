@@ -12,6 +12,20 @@ otra persona o agente pueda retomarlo sin repetir nuestros errores.
 
 ---
 
+## 0. Un poco de historia
+
+Esta repo es anterior a la versión actual del proyecto. Hubo una primera versión
+del algoritmo de Remi que fue víctima de un ataque para robar el código y quedó
+truncada: el trabajo se cortó ahí.
+
+Lo que sigue es la continuación de esa misma materia en otro momento: un nodo
+físico, medido y documentado, que retoma el hilo desde la evidencia y no desde
+la memoria de lo perdido. No documentamos el incidente para señalarlo, sino
+porque es parte de la historia: quien retome esto debe saber que hubo un corte
+y que lo que está aquí se reconstruyó midiendo cada paso.
+
+---
+
 ## 1. La idea
 
 Remi no es una app: es un organismo distribuido.
@@ -51,7 +65,7 @@ sensores (termux-sensor)
                                    │  solo el evento más reciente, máx. 1 cada 8 s
                                    ▼
                     ┌──────────────────────────────┐
-                    │ inferencia (router, a futuro)│
+                    │ inferencia (router LAN/local)│
                     └──────────────┬───────────────┘
                                    │
               ┌────────────────────┴────────────────────┐
@@ -189,8 +203,11 @@ Termux.
 
 ## 8. Próximos pasos
 
-1. **Router de inferencia** en el nodo: usar `Remi-ai` (`/infer`, `/embed`) si
-   la LAN responde, y caer al `llama-server` local si no.
+1. ~~Router de inferencia~~ → implementado: consulta `/health` de `Remi-ai`
+   (cacheado 60 s) y usa `/infer` si responde; si no, cae al `llama-server`
+   local. Cada registro de `responses.jsonl` guarda `engine` (`lan`/`local`)
+   junto a `latency_ms`. Configurable con `REMI_LAN_URL`, `REMI_LAN_MODEL` y
+   `REMI_LAN_TTL`.
 2. Voz: STT/TTS en el nodo (el micrófono ya está habilitado en Termux:API).
 3. Publicar los scripts del nodo (`remi-capture.sh`, `remi-interaction.py`,
    scripts de boot) en un directorio del repo para que otras comunidades los
