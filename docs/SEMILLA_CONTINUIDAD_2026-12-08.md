@@ -30,7 +30,9 @@ trabajo. Pensado para una persona o un agente.
     "interaction_loop": true,
     "sensor_capture": true,
     "boot_persistence": true,
-    "boot_scripts": ["10-remi-ssh.sh", "20-remi-ai.sh", "30-remi-capture.sh"]
+    "boot_scripts": ["10-remi-ssh.sh", "20-remi-ai.sh", "30-remi-capture.sh"],
+    "boot_hardened": true,
+    "boot_note": "20-remi-ai.sh verifica /health antes de arrancar el server (evita huérfanos que no escuchan), relanza la captura si no hay termux-sensor y el loop si no existe; probado idempotente"
   },
   "model": {
     "name": "qwen2.5-1.5b-instruct-q4_k_m",
